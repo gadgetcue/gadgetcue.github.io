@@ -275,6 +275,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     var parts=[];
     if(r[1]!==null)parts.push('<span class="spill fstat-p"><b>'+r[1].toLocaleString()+'</b><span>Downloads</span></span>');
     if(r[0]!==null)parts.push('<span class="spill fstat-p"><b>'+r[0].toLocaleString()+'</b><span>Visits</span></span>');
+    if(parts.length){
+      var fp=document.createElement('div');fp.className='fpill';fp.setAttribute('role','status');fp.setAttribute('aria-label','Site statistics');
+      fp.innerHTML=[r[1]!==null?'<span><b>'+r[1].toLocaleString()+'</b> downloads</span>':'',r[0]!==null?'<span><b>'+r[0].toLocaleString()+'</b> visits</span>':''].join('');
+      document.body.appendChild(fp);
+      // Stay out of the way: fade while scrolling, come back once the page is still.
+      var t=0;window.addEventListener('scroll',function(){fp.classList.add('fpill-hide');clearTimeout(t);t=setTimeout(function(){fp.classList.remove('fpill-hide')},900)},{passive:true});
+    }
     var f=document.querySelector('footer');
     if(!parts.length||!f)return;
     var d=document.createElement('div');d.className='w fstat';d.setAttribute('role','status');d.setAttribute('aria-label','Site statistics');d.innerHTML=parts.join('');f.appendChild(d);
