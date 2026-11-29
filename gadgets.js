@@ -93,7 +93,7 @@ var GADGETS=[
   {name:"Digital USB meter",tag:"Utility",amazon:"https://www.amazon.in/s?k=Digital+USB+meter&tag=siddhantsar0a-21"},
   {name:"AirPods Pro Ear Tips",tag:"Utility",amazon:"https://www.amazon.in/s?k=AirPods+Pro+Ear+Tips&tag=siddhantsar0a-21"},
 ];
-GADGETS=SHORTS.concat(GADGETS);
+GADGETS=SHORTS.concat(GADGETS).filter(function(g){return !/^Video \d+$/.test(g.name)});
 var grid=document.getElementById('gadgets'),filters=document.getElementById('filters');
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
