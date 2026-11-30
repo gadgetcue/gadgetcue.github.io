@@ -82,8 +82,7 @@
    "host": "downloads",
    "update_text": false,
    "files": [
-    "^tvOS_[0-9.]+-full-release-v35\\.apk$",
-    "^tvOS_[0-9.]+-standard-release-v35\\.apk$"
+    "^tvOS_[0-9.]+-(full|standard|firetv)-release\\.apk$"
    ],
    "changelog": true,
    "name": "tvOS Launcher"
