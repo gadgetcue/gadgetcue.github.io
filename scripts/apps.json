@@ -134,7 +134,7 @@
    "host": "release",
    "update_text": true,
    "files": [
-    "^MacDock-v.*\\.zip$"
+    "^MacDock-Setup\\.exe$"
    ]
   },
   {
