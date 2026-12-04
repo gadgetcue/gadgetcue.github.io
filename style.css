@@ -1018,3 +1018,6 @@ footer .w.fstat{justify-content:center;gap:8px;margin-top:12px;padding-top:0}
 .clip h3{margin:14px 0 4px;font-size:1.05rem;text-align:center}.clip p{margin:0;text-align:center;color:var(--mut,inherit);opacity:.8}
 .dev-pc video{position:absolute;left:10.24%;top:2.53%;width:79.52%;height:85%;z-index:1;display:block;max-width:none;object-fit:cover;background:#000;border-radius:1.45% 1.45% 0 0 / 2.3% 2.3% 0 0}
 @media(max-width:700px){.clips{grid-template-columns:1fr}}
+.dev.mk{max-width:1000px}.sc-s .dev.mk{max-width:820px}.clip .dev.mk{max-width:none}
+.dev.mk img,.dev.mk video{display:block;width:100%;height:auto;aspect-ratio:auto;max-width:none;border:0;box-shadow:none;border-radius:var(--r,18px);background:#fff}
+.dev.mk:before,.dev.mk:after{content:none}
