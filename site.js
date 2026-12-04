@@ -171,14 +171,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   var links=document.querySelectorAll('a.btn[download],a[data-repo]');if(!links.length)return;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ov=document.createElement('div');ov.className='dlov';ov.hidden=true;
-  ov.innerHTML='<div class="dlm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dlt" aria-describedby="dlc"><h2 id="dlt">Your download has started.</h2><p id="dlc" class="dlc" aria-live="polite"></p><div class="dlb"><button type="button" class="btn dlgo">Download now</button><button type="button" class="btn g dlx">Close</button></div><div class="dq"><p class="dqh">Enjoying the apps? Chip in \u2764</p><p class="dqs">Totally optional \u2014 your download starts either way. Any small amount from \u20b929 helps keep this website running and the apps free.</p><div class="dqc" role="group" aria-label="Choose an amount in rupees"><button type="button" class="btn g" data-a="29">\u20b929</button><button type="button" class="btn g" data-a="49">\u20b949</button><button type="button" class="btn g" data-a="99">\u20b999</button><button type="button" class="btn g" data-a="149">\u20b9149</button></div><form class="dqf" novalidate><label for="dqa" class="dqv">Custom amount in rupees</label><span aria-hidden="true">\u20b9</span><input id="dqa" type="number" inputmode="numeric" min="29" step="1" placeholder="Other (min 29)" autocomplete="off"><button type="submit" class="btn g dqp">Donate</button></form><p class="dqe" role="status" aria-live="polite"></p><div class="dqr" hidden><img src="img/upi-qr.png" width="160" height="160" alt="UPI QR code to donate" loading="lazy"><p class="dqrt">Scan with any UPI app to pay.</p></div><div class="dqa" hidden><p class="dqat"></p><div class="dqab"><a class="btn g" data-p="gpay">Google Pay</a><a class="btn g" data-p="phonepe">PhonePe</a><a class="btn g" data-p="paytm">Paytm</a><a class="btn g" data-p="bhim">BHIM</a><a class="btn g" data-p="other">Other UPI app</a></div></div><div class="dqm"><button type="button" class="btn g dqy">Copy UPI ID</button><button type="button" class="btn g dqt" aria-expanded="false">Show QR</button></div></div></div>';
+  ov.innerHTML='<div class="dlm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dlt" aria-describedby="dlc"><h2 id="dlt">Your download has started.</h2><p id="dlc" class="dlc" aria-live="polite"></p><div class="dlb"><button type="button" class="btn dlgo">Download now</button><button type="button" class="btn g dlx">Close</button></div><div class="dq"><p class="dqh">Enjoying the apps? Chip in \u2764</p><p class="dqs">Totally optional \u2014 your download starts either way. Any small amount from \u20b929 helps keep this website running and the apps free.</p><div class="dqc" role="group" aria-label="Choose an amount in rupees"><button type="button" class="btn g" data-a="29">\u20b929</button><button type="button" class="btn g" data-a="49">\u20b949</button><button type="button" class="btn g" data-a="99">\u20b999</button><button type="button" class="btn g" data-a="149">\u20b9149</button></div><form class="dqf" novalidate><label for="dqa" class="dqv">Custom amount in rupees</label><span aria-hidden="true">\u20b9</span><input id="dqa" type="number" inputmode="numeric" min="29" step="1" placeholder="Other (min 29)" autocomplete="off"><button type="submit" class="btn g dqp">Donate</button></form><p class="dqe" role="status" aria-live="polite"></p><div class="dqa" hidden><p class="dqat"></p><div class="dqab"><a class="btn g" data-p="gpay">Google Pay</a><a class="btn g" data-p="phonepe">PhonePe</a><a class="btn g" data-p="paytm">Paytm</a><a class="btn g" data-p="bhim">BHIM</a><a class="btn g" data-p="other">Other UPI app</a></div></div><div class="dqm"><button type="button" class="btn g dqy">Copy UPI ID</button></div></div></div>';
   document.body.appendChild(ov);
   var m=ov.querySelector('.dlm'),msg=ov.querySelector('.dlc'),go=ov.querySelector('.dlgo'),x=ov.querySelector('.dlx');
   var cur=null,from=null,used=false;
   var VPA='9923081936@kotakbank',PN='SIDDHANT RAMESH TAMGADGE',AND=/Android/i.test(navigator.userAgent),MOB=AND||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-  var dq=ov.querySelector('.dq'),dqe=dq.querySelector('.dqe'),dqr=dq.querySelector('.dqr'),dqrt=dq.querySelector('.dqrt'),dqa=dq.querySelector('#dqa'),dqt=dq.querySelector('.dqt'),dqy=dq.querySelector('.dqy');
+  var dq=ov.querySelector('.dq'),dqe=dq.querySelector('.dqe'),dqa=dq.querySelector('#dqa'),dqy=dq.querySelector('.dqy');
   function upi(n){return'upi://pay?pa='+encodeURIComponent(VPA).replace('%40','@')+'&pn='+encodeURIComponent(PN)+'&am='+n+'&cu=INR&tn='+encodeURIComponent('GadgetCue support')}
-  function showQR(on,txt){dqr.hidden=!on;dqt.textContent=on?'Hide QR':'Show QR';dqt.setAttribute('aria-expanded',on?'true':'false');if(txt)dqrt.textContent=txt}
   var dqa2=dq.querySelector('.dqa'),dqat=dq.querySelector('.dqat');
   var PK={gpay:'com.google.android.apps.nbu.paisa.user',phonepe:'com.phonepe.app',paytm:'net.one97.paytm',bhim:'in.org.npci.upiapp'},IOS={gpay:'gpay://upi/pay?',phonepe:'phonepe://pay?',paytm:'paytmmp://pay?',bhim:'upi://pay?',other:'upi://pay?'};
   function setApps(n){
@@ -191,18 +190,17 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     n=Math.floor(Number(n));used=true;
     if(!(n>=29)){dqe.textContent='Please enter at least \u20b929.';dqa.focus();return}
     dqe.textContent='';
-    if(MOB){showQR(false);setApps(n)}
-    else{showQR(true,'UPI links open on phones. Scan this with any UPI app to pay \u20b9'+n+'.')}
+    if(MOB)setApps(n);
+    else dqe.textContent='UPI links open on phones. To pay \u20b9'+n+', tap Copy UPI ID and pay from any UPI app.'
   }
   dq.querySelector('.dqc').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(b)pay(b.getAttribute('data-a'))});
   dq.querySelector('.dqf').addEventListener('submit',function(e){e.preventDefault();pay(dqa.value)});
-  dqt.addEventListener('click',function(){used=true;showQR(dqr.hidden,'Scan with any UPI app to pay.')});
   dqy.addEventListener('click',function(){used=true;var ok=function(){dqy.textContent='Copied!';setTimeout(function(){dqy.textContent='Copy UPI ID'},1800)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(VPA).then(ok,function(){dqe.textContent='UPI ID: '+VPA});else dqe.textContent='UPI ID: '+VPA});
   function start(){if(!cur)return;if(window.gcDL)window.gcDL(cur);var a=document.createElement('a');a.setAttribute('data-nocount','');a.href=cur.href;if(cur.hasAttribute('download'))a.setAttribute('download','');a.style.display='none';document.body.appendChild(a);a.click();a.remove()}
   function close(){ov.hidden=true;document.documentElement.classList.remove('dlopen');if(from&&from.focus)from.focus()}
   function open(a){
-    cur=a;from=a;used=false;dqe.textContent='';dqa.value='';showQR(false);dqa2.hidden=true;msg.textContent='';
+    cur=a;from=a;used=false;dqe.textContent='';dqa.value='';dqa2.hidden=true;msg.textContent='';
     start();
     ov.hidden=false;document.documentElement.classList.add('dlopen');m.focus({preventScroll:true});
   }
