@@ -48,12 +48,12 @@
   },
   "macdock": {
     "files": {
-      "MacDock-Setup.exe": 52705792
+      "MacDock-Setup.exe": 73148416
     },
-    "released": "2026-12-02T01:44:00Z",
+    "released": "2026-12-04T17:45:51Z",
     "repo": "gadgetcue/MacDock",
-    "tag": "v3.4.0",
-    "version": "3.4.0"
+    "tag": "v3.4.1",
+    "version": "3.4.1"
   },
   "rustzip": {
     "files": {
