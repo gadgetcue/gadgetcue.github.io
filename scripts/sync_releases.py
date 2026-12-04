@@ -78,7 +78,7 @@ def md_block(body):
         if line.strip() and not SKIP_LINE.search(line.strip()):
             out.append("<p>" + md_inline(line) + "</p>")
     if in_ul: out.append("</ul>")
-    return "".join(out)
+    return re.sub(r"<h4>[^<]*</h4>(?=<h4>|$)", "", "".join(out))  # drop headings left empty
 
 def cl_div(rel):
     b = md_block(rel.get("body"))
