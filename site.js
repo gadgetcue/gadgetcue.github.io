@@ -165,58 +165,6 @@ document.querySelectorAll('a[data-repo]').forEach(function(a){
 /* tvOS Launcher: load the YouTube playlist only after a click */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ytv-go');if(!b)return;var h=b.parentNode,l=h.getAttribute('data-list'),v=h.getAttribute('data-vid');if(!l&&!v)return;var f=document.createElement('iframe');f.src=v?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?autoplay=1&rel=0':'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(l)+'&autoplay=1';f.title=v?'Guide To Install & Set As Default tvOS Launcher in Android/ Google TV':'tvOS Launcher on YouTube';f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';h.replaceChild(f,b)});
 
-// Download popup: a plain click on a real download button starts the file right away and shows a small thank-you popup with an optional donation.
-// No ads and no countdown in this popup (AdSense policy: no ads in pop-ups or next to download buttons).
-(function(){
-  var links=document.querySelectorAll('a.btn[download],a[data-repo]');if(!links.length)return;
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ov=document.createElement('div');ov.className='dlov';ov.hidden=true;
-  ov.innerHTML='<div class="dlm" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dlt" aria-describedby="dlc"><h2 id="dlt">Your download has started.</h2><p id="dlc" class="dlc" aria-live="polite"></p><div class="dlb"><button type="button" class="btn dlgo">Download now</button><button type="button" class="btn g dlx">Close</button></div><div class="dq"><p class="dqh">Enjoying the apps? Chip in \u2764</p><p class="dqs">Totally optional \u2014 your download starts either way. Any small amount from \u20b929 helps keep this website running and the apps free.</p><div class="dqc" role="group" aria-label="Choose an amount in rupees"><button type="button" class="btn g" data-a="29">\u20b929</button><button type="button" class="btn g" data-a="49">\u20b949</button><button type="button" class="btn g" data-a="99">\u20b999</button><button type="button" class="btn g" data-a="149">\u20b9149</button></div><form class="dqf" novalidate><label for="dqa" class="dqv">Custom amount in rupees</label><span aria-hidden="true">\u20b9</span><input id="dqa" type="number" inputmode="numeric" min="29" step="1" placeholder="Other (min 29)" autocomplete="off"><button type="submit" class="btn g dqp">Donate</button></form><p class="dqe" role="status" aria-live="polite"></p><div class="dqa" hidden><p class="dqat"></p><div class="dqab"><a class="btn g" data-p="gpay">Google Pay</a><a class="btn g" data-p="phonepe">PhonePe</a><a class="btn g" data-p="paytm">Paytm</a><a class="btn g" data-p="bhim">BHIM</a><a class="btn g" data-p="other">Other UPI app</a></div></div><div class="dqm"><button type="button" class="btn g dqy">Copy UPI ID</button></div></div></div>';
-  document.body.appendChild(ov);
-  var m=ov.querySelector('.dlm'),msg=ov.querySelector('.dlc'),go=ov.querySelector('.dlgo'),x=ov.querySelector('.dlx');
-  var cur=null,from=null,used=false;
-  var VPA='9923081936@kotakbank',PN='SIDDHANT RAMESH TAMGADGE',AND=/Android/i.test(navigator.userAgent),MOB=AND||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-  var dq=ov.querySelector('.dq'),dqe=dq.querySelector('.dqe'),dqa=dq.querySelector('#dqa'),dqy=dq.querySelector('.dqy');
-  function upi(n){return'upi://pay?pa='+encodeURIComponent(VPA).replace('%40','@')+'&pn='+encodeURIComponent(PN)+'&am='+n+'&cu=INR&tn='+encodeURIComponent('GadgetCue support')}
-  var dqa2=dq.querySelector('.dqa'),dqat=dq.querySelector('.dqat');
-  var PK={gpay:'com.google.android.apps.nbu.paisa.user',phonepe:'com.phonepe.app',paytm:'net.one97.paytm',bhim:'in.org.npci.upiapp'},IOS={gpay:'gpay://upi/pay?',phonepe:'phonepe://pay?',paytm:'paytmmp://pay?',bhim:'upi://pay?',other:'upi://pay?'};
-  function setApps(n){
-    var qs=upi(n).split('?')[1];dqat.textContent='Pay \u20b9'+n+' with:';dqa2.hidden=false;
-    dqa2.querySelectorAll('a[data-p]').forEach(function(a){var k=a.getAttribute('data-p');
-      a.href=AND?'intent://pay?'+qs+'#Intent;scheme=upi;'+(PK[k]?'package='+PK[k]+';':'')+'end':IOS[k]+qs;a.rel='noopener'});
-  }
-  dqa2.addEventListener('click',function(e){if(e.target.closest('a[data-p]')){used=true;dqe.textContent='Opening your UPI app\u2026 thank you!'}});
-  function pay(n){
-    n=Math.floor(Number(n));used=true;
-    if(!(n>=29)){dqe.textContent='Please enter at least \u20b929.';dqa.focus();return}
-    dqe.textContent='';
-    if(MOB)setApps(n);
-    else dqe.textContent='UPI links open on phones. To pay \u20b9'+n+', tap Copy UPI ID and pay from any UPI app.'
-  }
-  dq.querySelector('.dqc').addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(b)pay(b.getAttribute('data-a'))});
-  dq.querySelector('.dqf').addEventListener('submit',function(e){e.preventDefault();pay(dqa.value)});
-  dqy.addEventListener('click',function(){used=true;var ok=function(){dqy.textContent='Copied!';setTimeout(function(){dqy.textContent='Copy UPI ID'},1800)};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(VPA).then(ok,function(){dqe.textContent='UPI ID: '+VPA});else dqe.textContent='UPI ID: '+VPA});
-  function start(){if(!cur)return;if(window.gcDL)window.gcDL(cur);var a=document.createElement('a');a.setAttribute('data-nocount','');a.href=cur.href;if(cur.hasAttribute('download'))a.setAttribute('download','');a.style.display='none';document.body.appendChild(a);a.click();a.remove()}
-  function close(){ov.hidden=true;document.documentElement.classList.remove('dlopen');if(from&&from.focus)from.focus()}
-  function open(a){
-    cur=a;from=a;used=false;dqe.textContent='';dqa.value='';dqa2.hidden=true;msg.textContent='';
-    start();
-    ov.hidden=false;document.documentElement.classList.add('dlopen');m.focus({preventScroll:true});
-  }
-  go.addEventListener('click',function(){start();msg.textContent=used?'Your download has started. Thank you for the support!':'Your download has started.'});
-  x.addEventListener('click',close);
-  ov.addEventListener('click',function(e){if(e.target===ov)close()});
-  document.addEventListener('keydown',function(e){
-    if(ov.hidden)return;
-    if(e.key==='Escape'){close();return}
-    if(e.key==='Tab'){var f=m.querySelectorAll('button:not([disabled]),input,a[href]'),a=f[0],z=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!m.contains(document.activeElement)){e.preventDefault();a.focus()}}});
-  links.forEach(function(a){a.addEventListener('click',function(e){
-    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.classList.contains('off'))return;
-    e.preventDefault();open(a)})});
-})();
-
 /* Open YouTube links in the YouTube app when possible (one shared handler for every youtube.com / youtu.be link, including ones added later).
    Desktop and anything else: plain https link, unchanged. Android: intent:// with the https URL as fallback. iOS: youtube:// with a timed https fallback. */
 (function(){
@@ -252,14 +200,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     window.goatcounter={no_onload:false};
     var sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter',base+'count');document.head.appendChild(sc);
   }
-  // Count a download once when its file really starts (popup "Download now", or a plain download link).
+  // Count a download once when its file really starts (plain download link).
   window.gcDL=function(a){
     if(!base||!live||!window.goatcounter||!window.goatcounter.count||(a&&a.hasAttribute&&a.hasAttribute('data-repo')))return;
     try{window.goatcounter.count({path:'download',title:((a&&a.getAttribute&&a.getAttribute('href'))||'').split('/').pop(),event:true})}catch(x){}
   };
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[download]');
-    if(!a||a.matches('a.btn[download]')||a.hasAttribute('data-nocount'))return;
+    if(!a)return;
     window.gcDL(a);
   },true);
   if(!window.fetch)return;
