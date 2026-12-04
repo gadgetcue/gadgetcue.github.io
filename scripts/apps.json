@@ -134,7 +134,8 @@
    "update_text": true,
    "files": [
     "^MacDock-Setup\\.exe$"
-   ]
+   ],
+   "changelog_hide": "support card|support/donation|donation (card|qr)|qr card"
   },
   {
    "slug": "gallery",
