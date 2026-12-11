@@ -30,12 +30,12 @@
   },
   "gallery": {
     "files": {
-      "Gallery-Setup-2.0.0.exe": 46429819
+      "Gallery-Setup-3.0.0.exe": 1110016
     },
-    "released": "2026-11-08T14:33:19Z",
+    "released": "2026-11-21T05:24:05Z",
     "repo": "gadgetcue/Gallery-Windows",
-    "tag": "v2.0.0",
-    "version": "2.0.0"
+    "tag": "v3.0.0",
+    "version": "3.0.0"
   },
   "iphoneconnect": {
     "files": {
@@ -54,6 +54,15 @@
     "repo": "gadgetcue/MacDock",
     "tag": "v3.4.1",
     "version": "3.4.1"
+  },
+  "rustle": {
+    "files": {
+      "Rustle-Setup-0.1.0.exe": 11612840
+    },
+    "released": "2026-12-11T05:48:44Z",
+    "repo": "gadgetcue/Rustle",
+    "tag": "v0.1.0",
+    "version": "0.1.0"
   },
   "rustzip": {
     "files": {

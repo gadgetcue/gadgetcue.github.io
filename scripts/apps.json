@@ -174,6 +174,18 @@
    "name": "Folio PDF Manager",
    "changelog_limit": 1,
    "changelog_hide": "gadgetcue|onboarding"
+  },
+  {
+   "slug": "rustle",
+   "repo": "gadgetcue/Rustle",
+   "page": "rustle.html",
+   "host": "release",
+   "update_text": true,
+   "files": [
+    "^Rustle-Setup-.*\\.exe$"
+   ],
+   "changelog": false,
+   "name": "Rustle"
   }
  ]
 }

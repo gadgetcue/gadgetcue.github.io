@@ -1,10 +1,11 @@
 {
   "apps": {
-    "folio": 257,
-    "gallery": 483,
-    "macdock": 10515,
-    "tv": 708
+    "folio": 367,
+    "gallery": 633,
+    "macdock": 13963,
+    "rustle": 1,
+    "tv": 1140
   },
-  "github_downloads": 11963,
-  "updated": "2026-12-04T17:58:37Z"
+  "github_downloads": 16104,
+  "updated": "2026-12-11T06:07:10Z"
 }
