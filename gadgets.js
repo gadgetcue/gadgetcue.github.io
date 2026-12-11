@@ -93,13 +93,75 @@ var GADGETS=[
   {name:"Digital USB meter",tag:"Utility",amazon:"https://www.amazon.in/s?k=Digital+USB+meter&tag=siddhantsar0a-21"},
   {name:"AirPods Pro Ear Tips",tag:"Utility",amazon:"https://www.amazon.in/s?k=AirPods+Pro+Ear+Tips&tag=siddhantsar0a-21"},
 ];
+
+// Plain descriptions of what each product type is and does. These describe the kind of product, not test results; the video shows the real unit.
+var DESC={
+"Echo Dot 5th Gen":"A compact smart speaker with the Alexa voice assistant. You can ask it for music, timers, weather and to control compatible smart home devices.",
+"Extension Board with USB":"A power strip with several sockets plus USB ports, so phones and small devices can charge from the same board without a separate adapter.",
+"Oneplus Nord Buds 4 Pro":"True wireless earbuds with active noise cancelling, a charging case and Bluetooth connection. The unboxing shows the fit, the case and what is in the box.",
+"Portronics Toolkit":"A small precision toolkit with screwdriver bits for opening and repairing phones, laptops and small electronics.",
+"Apple gadget pick":"An Apple accessory I recommend. The buy link opens its store page, where the model and price are listed.",
+"Ant Esports KM1610":"A gaming accessory from Ant Esports. The video shows the design and what is in the box.",
+"Amkette Hush Pro Epic M":"A computer mouse from Amkette's Hush series, aimed at office and study use. The video shows the size and buttons.",
+"Pure Aroma Cute Panda Scent Oil Diffuser Humidifier":"A small desktop diffuser shaped like a panda. It disperses a fine mist and can be used with scented oils.",
+"PHILIPS 7 in 1 USB":"A 7 in 1 USB multi-port adapter from Philips. It adds extra ports so you can connect several accessories through one connection.",
+"Turtle Cup Holder Coaster":"A car cup holder coaster shaped like a turtle. It sits in the cup holder to catch drips and keep the area clean.",
+"TV Remote":"A replacement remote control for a television. Check that it is listed for your TV's brand and model before you buy.",
+"Blix Marble Run 2":"A marble run toy set. Kids build a track from pieces and watch marbles roll through it.",
+"Smiledrive electric rotating display stand":"A motorised turntable that slowly rotates an item. It is used to show off products or to film them from all sides.",
+"CASON Wireless Door Bell":"A wireless doorbell. A push button at the door signals a receiver you plug in indoors, so no wiring through the wall is needed.",
+"Crab Toy For Kids":"A toy crab for children that moves around. The video shows how it behaves.",
+"Anchor Door Bell":"A doorbell with a chime unit from Anchor. The video shows the button, the chime sounds and the installation.",
+"realme T500 Pro":"Wireless earbuds from realme with a charging case. See the unboxing for the design and included accessories.",
+"Car mount":"A phone holder that fixes to a car dashboard, windshield or air vent so you can use maps hands-free.",
+"Camera Bag":"A padded bag for carrying a camera, lenses and small accessories.",
+"Gaming Controller":"A game controller for PC or mobile. Check which devices and connection types it supports before you buy.",
+"Digitek RGB Light":"A small RGB video light. It gives colourful or white light for filming, photos or room lighting.",
+"TP-Link Tapo H100 IoT Smart Hub with Chime":"A smart hub that connects Tapo sensors and devices to your Wi-Fi, with a built-in chime for alerts.",
+"Verilux 240W Type C Cable":"A USB-C cable rated for up to 240 W charging. Read the USB-C cable guide for what that rating means.",
+"CMF by Nothing Buds 2 Plus":"True wireless earbuds from CMF by Nothing, with a charging case.",
+"Ulanzi Ball Head":"A ball head mount that lets you tilt and rotate a camera, phone or light on a tripod or arm.",
+"Amkette XS Series Flow 2 Programmable Wireless Mouse":"A wireless mouse with programmable buttons, so you can assign shortcuts to the extra keys.",
+"DailyObjects Cover":"A protective cover from DailyObjects for a phone, laptop or tablet. Check the model it fits.",
+"DailyObjects Cover 2":"A protective cover from DailyObjects for a phone, laptop or tablet. Check the model it fits.",
+"DailyObjects Cover 3":"A protective cover from DailyObjects for a phone, laptop or tablet. Check the model it fits.",
+"Noise Watch":"A smartwatch from Noise. It shows notifications and tracks activity, steps and sleep.",
+"CMF by Nothing Headphones":"Over-ear wireless headphones from CMF by Nothing.",
+"Macbook Air M5":"Apple's thin and light laptop in the MacBook Air line.",
+"iPhone 17 Pro":"Apple's Pro iPhone from the iPhone 17 line.",
+"Camera arm":"An adjustable arm that holds a camera, phone or light above a desk, often used for overhead filming.",
+"Wireless Charging station":"A charging stand that charges a phone, and often earbuds or a watch, without cables.",
+"Kreo Keyboard":"A keyboard from Kreo. Check the layout and whether it is wired or wireless on the store page.",
+"FM Radio":"A small radio that receives FM stations without needing a phone or internet.",
+"Calculator":"A desk calculator for everyday sums and study.",
+"Infinix Charger":"A phone charger from Infinix. Check the wattage and the cable it needs.",
+"DJI Mic receiver":"The receiver unit for DJI wireless microphones. It plugs into a camera or phone and picks up the audio from the transmitter.",
+"Anker USB cable":"A charging and data cable from Anker. Check the connector type and length.",
+"Digital USB meter":"A small meter that sits between a charger and a device and shows voltage, current and power.",
+"AirPods Pro Ear Tips":"Replacement silicone ear tips for AirPods Pro, in different sizes for a better fit and seal."
+};
+var TAGINFO={
+"Audio":"Earbuds and headphones. See the earbuds guide for what to look at when you compare them.",
+"Utility":"Everyday helpers: door bells, car mounts, cables, chargers and small tools.",
+"Productivity":"Mice and keyboards for work and study.",
+"Gaming":"Controllers and gaming gear.",
+"Smart Home":"Speakers and hubs for voice control and smart devices.",
+"Toys":"Toys and kits that are fun to unbox.",
+"Camera Accessories":"Mounts, microphones and lights for filming.",
+"Accessories":"Small accessories and tools.",
+"Electronics":"Power and charging electronics.",
+"Apple":"Apple products and accessories.",
+"Deals":"Deals I spotted during sales."
+};
 GADGETS=SHORTS.concat(GADGETS).filter(function(g){return !/^Video \d+$/.test(g.name)});
+GADGETS.forEach(function(g){if(!g.blurb&&DESC[g.name])g.blurb=DESC[g.name]});
 var grid=document.getElementById('gadgets'),filters=document.getElementById('filters');
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function amazonUrl(u){var h=host(u);if(/^amazon\.(in|com)$/.test(h)){try{var x=new URL(u);if(!x.searchParams.get('tag'))x.searchParams.set('tag',AMAZON_TAG);return x.toString()}catch(e){}}return u}
 function store(u){var h=host(u);if(/(^|\.)(amazon\.[a-z.]+|amzn\.to|link\.amazon)$/.test(h))return 'Amazon';if(/(^|\.)(flipkart\.com|fktr\.in|fkrt\.cc)$/.test(h))return 'Flipkart';return ''}
 function render(tag){
+  var ti=document.getElementById('taginfo');if(ti)ti.textContent=tag&&TAGINFO[tag]?TAGINFO[tag]:'';
   var cards=GADGETS.filter(function(g){return !tag||g.tag===tag}).map(function(g){
     var yt=g.yt?String(g.yt).replace(/[^\w-]/g,''):'';var vthumb=g.thumb||(yt?'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg':'');var embed=yt?'https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&playsinline=1':g.instagram?g.instagram.replace(/\/?$/,'/embed/'):'';
     var img=embed?'<button type="button" class="play" data-embed="'+esc(embed)+'" aria-label="Play video: '+esc(g.name)+'">'+(vthumb?'<img class="th" src="'+esc(vthumb)+'" alt="" loading="lazy">':'<span class="ph" aria-hidden="true">'+esc(g.name.charAt(0))+'</span>')+'<i aria-hidden="true"></i></button>':g.image?'<img src="'+esc(g.image)+'" alt="'+esc(g.name)+'" loading="lazy">':'<div class="ph" aria-hidden="true">'+esc(g.name.charAt(0))+'</div>';
