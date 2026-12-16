@@ -186,6 +186,19 @@
    ],
    "changelog": false,
    "name": "Rustle"
+  },
+  {
+   "slug": "nuviotv",
+   "repo": "gadgetcue/NuvioTV-Cinema",
+   "page": "nuviotv.html",
+   "host": "release",
+   "update_text": true,
+   "files": [
+    "^NuvioTV-Cinema-.*-arm64-v8a\\.apk$",
+    "^NuvioTV-Cinema-.*-armeabi-v7a\\.apk$"
+   ],
+   "changelog": false,
+   "name": "Nuvio TV Cinema"
   }
  ]
 }
