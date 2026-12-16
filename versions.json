@@ -55,6 +55,16 @@
     "tag": "v3.4.1",
     "version": "3.4.1"
   },
+  "nuviotv": {
+    "files": {
+      "NuvioTV-Cinema-1.2.0-beta.7-arm64-v8a.apk": 76799972,
+      "NuvioTV-Cinema-1.2.0-beta.7-armeabi-v7a.apk": 73685873
+    },
+    "released": "2026-12-16T05:00:53Z",
+    "repo": "gadgetcue/NuvioTV-Cinema",
+    "tag": "v1.2.0-beta.7",
+    "version": "1.2.0-beta.7"
+  },
   "rustle": {
     "files": {
       "Rustle-Setup-0.1.0.exe": 11612840
