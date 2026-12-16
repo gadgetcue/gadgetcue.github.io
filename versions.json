@@ -30,12 +30,12 @@
   },
   "gallery": {
     "files": {
-      "Gallery-Setup-3.0.0.exe": 1110016
+      "Gallery-Setup-3.3.1.exe": 2472448
     },
-    "released": "2026-11-21T05:24:05Z",
+    "released": "2026-12-12T08:59:01Z",
     "repo": "gadgetcue/Gallery-Windows",
-    "tag": "v3.0.0",
-    "version": "3.0.0"
+    "tag": "v3.3.1",
+    "version": "3.3.1"
   },
   "iphoneconnect": {
     "files": {
