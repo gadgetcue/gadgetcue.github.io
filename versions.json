@@ -57,13 +57,13 @@
   },
   "nuviotv": {
     "files": {
-      "NuvioTV-Cinema-1.2.0-beta.8-arm64-v8a.apk": 76803968,
-      "NuvioTV-Cinema-1.2.0-beta.8-armeabi-v7a.apk": 73689874
+      "NuvioTV-Cinema-1.2.0-beta.9-arm64-v8a.apk": 76836831,
+      "NuvioTV-Cinema-1.2.0-beta.9-armeabi-v7a.apk": 73722743
     },
-    "released": "2026-12-16T16:56:38Z",
+    "released": "2026-12-18T03:07:12Z",
     "repo": "gadgetcue/NuvioTV-Cinema",
-    "tag": "v1.2.0-beta.8",
-    "version": "1.2.0-beta.8"
+    "tag": "v1.2.0-beta.9",
+    "version": "1.2.0-beta.9"
   },
   "rustle": {
     "files": {
