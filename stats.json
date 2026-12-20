@@ -1,12 +1,12 @@
 {
   "apps": {
-    "folio": 458,
-    "gallery": 1051,
-    "macdock": 16008,
-    "nuviotv": 1402,
-    "rustle": 796,
-    "tv": 1372
+    "folio": 475,
+    "gallery": 1124,
+    "macdock": 16542,
+    "nuviotv": 2119,
+    "rustle": 878,
+    "tv": 1451
   },
-  "github_downloads": 21087,
-  "updated": "2026-12-18T03:15:26Z"
+  "github_downloads": 22589,
+  "updated": "2026-12-20T00:35:25Z"
 }
