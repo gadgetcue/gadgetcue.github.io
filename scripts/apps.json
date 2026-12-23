@@ -176,6 +176,18 @@
    "changelog_hide": "gadgetcue|onboarding"
   },
   {
+   "slug": "safariandroid",
+   "repo": "gadgetcue/safari-for-android",
+   "page": "safariandroid.html",
+   "host": "release",
+   "update_text": false,
+   "files": [
+    "^Safari-.*\\.apk$"
+   ],
+   "changelog": false,
+   "name": "Safari for Android"
+  },
+  {
    "slug": "rustle",
    "repo": "gadgetcue/Rustle",
    "page": "rustle.html",
