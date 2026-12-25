@@ -87,12 +87,12 @@
   },
   "safariandroid": {
     "files": {
-      "Safari-0.9.2.apk": 15466762
+      "Safari-0.9.4.apk": 15466762
     },
-    "released": "2026-12-23T06:01:40Z",
+    "released": "2026-12-23T07:22:16Z",
     "repo": "gadgetcue/safari-for-android",
-    "tag": "v0.9.1",
-    "version": "0.9.2"
+    "tag": "v0.9.4",
+    "version": "0.9.4"
   },
   "safariwindows": {
     "files": {
