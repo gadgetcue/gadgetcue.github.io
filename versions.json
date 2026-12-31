@@ -87,12 +87,12 @@
   },
   "safariandroid": {
     "files": {
-      "Safari-0.17.0.apk": 7753367
+      "Safari-0.22.0.apk": 8241183
     },
-    "released": "2026-12-27T19:45:57Z",
+    "released": "2026-12-30T18:19:17Z",
     "repo": "gadgetcue/safari-for-android",
-    "tag": "v0.17.0",
-    "version": "0.17.0"
+    "tag": "v0.22.0",
+    "version": "0.22.0"
   },
   "safariwindows": {
     "files": {
